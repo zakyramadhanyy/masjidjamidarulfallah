@@ -1,0 +1,98 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "custom: inset photo hero, about with photo stack and programme cards, night panel with kajian carousel, ledger cards, visit collage, night footer",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/chromatic-lime",
+  "hero": "inset photo card, the name huge across the sky, live cards at the foot",
+  "nav": "fixed pill group, scroll-lit section in lime",
+  "footer": "night card with ayat and sitemap",
+  "imagery": "photographs 6, Wikimedia Commons CC BY-SA",
+  "photos": [
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-01",
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-02",
+   "Tajau_Kudat_Sabah_Surau-Tajau-02",
+   "Solar_power_Nieder-Olm_P1090617",
+   "Adenium_Seedling_18day",
+   "Phipps_Conservatory_24"
+  ],
+  "entry": "hero name rises from its line, cards settle, one reveal, scroll ink-fill on the statement",
+  "fingerprint": "inset-hero-giant-word/photo-stack-statement-cards/night-carousel/ledger-cards/collage-visit/night-footer-sitemap",
+  "sections": [
+   "Hero with live prayer and kajian cards",
+   "About with photo stack, statement and four programme cards",
+   "Night panel: Subuh chart and kajian carousel",
+   "Ledger cards",
+   "Visit collage and contact",
+   "Night footer with ayat and sitemap"
+  ],
+  "signature": "live cards for the next prayer and the next kajian on the masjid photograph",
+  "waived": [],
+  "prompt": "company profile page for a neighbourhood mosque with environmental programmes, after an owner reference",
+  "date": "2026-12-01"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Split Studio",
+  "theme": "brand (DESIGN.md, green family only)",
+  "axes": "light/grotesk-sans/neutral",
+  "hero": "Poster",
+  "nav": "overlay bar that turns forest on scroll",
+  "footer": "mast over a sitemap",
+  "imagery": "photographs 3, Wikimedia Commons CC BY-SA 3.0, warm grade",
+  "photos": [
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-01",
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-02",
+   "Tajau_Kudat_Sabah_Surau-Tajau-02"
+  ],
+  "entry": "hero settle, one reveal, statement scroll wipe",
+  "fingerprint": "poster-photo/prayer-strip/statement/split-forest/ledger-band/split-moss/mast-sitemap",
+  "sections": [
+   "Hero (prayer strip)",
+   "Statement",
+   "Split forest panel with tabs and photo",
+   "Ledger band",
+   "Split photo with moss panel and tabs",
+   "Footer mast and sitemap"
+  ],
+  "signature": "the prayer-times strip on the hero photograph, next prayer marked live",
+  "waived": [],
+  "prompt": "company profile page for a neighbourhood mosque with environmental programmes",
+  "date": "2026-12-01"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Split Studio",
+  "theme": "brand (DESIGN.md)",
+  "axes": "light/grotesk-sans/neutral",
+  "hero": "Poster",
+  "nav": "overlay bar on the photograph, links centred",
+  "footer": "mast",
+  "imagery": "photographs 3, Wikimedia Commons CC BY-SA 3.0, saved to images/, warm grade",
+  "photos": [
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-01",
+   "Yogyakarta_Indonesia_Masjid-Soko-Tunggal-02",
+   "Tajau_Kudat_Sabah_Surau-Tajau-02"
+  ],
+  "entry": "none",
+  "fingerprint": "poster-photo/prayer-strip/split-earth/ledger-band/split-moss/mast",
+  "sections": [
+   "Hero (prayer strip)",
+   "About (numeral and figures)",
+   "Split earth panel with tabs and photo",
+   "Ledger band",
+   "Split photo with moss panel and tabs",
+   "Footer mast"
+  ],
+  "signature": "the prayer-times strip on the hero photograph, next prayer marked live",
+  "waived": [],
+  "prompt": "company profile page for a neighbourhood mosque with environmental programmes",
+  "date": "2026-12-01"
+ }
+]

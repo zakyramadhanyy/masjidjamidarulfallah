@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masjid Jami Darul Fallah: jadwal shalat, kajian, kas, dan program lingkungan</title>
+<meta name="description" content="Masjid Jami Darul Fallah: shalat berikutnya, kajian pekan ini, laporan kas, dan program lingkungan bersama warga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Noto+Naskh+Arabic:wght@400&display=swap">
+<link rel="preload" as="image" href="images/masjid-luar-1920.jpg" imagesrcset="images/masjid-luar-1280.jpg 1280w, images/masjid-luar-1920.jpg 1920w" imagesizes="100vw" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<style>
+/* Hallmark · theme: custom · idea: "the masjid's day as live cards on its own photograph: the next prayer, today's times, the next kajian" · vibe: "bright and saturated: emerald greens with a sun-yellow signal" · genre: editorial · redesign: full · job: visit
+ * paper: oklch(98.4% 0.007 107) · accent: oklch(84.7% 0.161 83) · display: Instrument Sans 400 · body: Instrument Sans · hero: full-bleed photograph, live cards at the foot · nav: fixed pill group over the photo, the section being read lit in sun yellow, deep emerald bar once scrolled · footer: night card with the ayat and a sitemap · signature: live cards for the next prayer and the next kajian on the masjid's photograph
+ * axes: light/grotesk-sans/chromatic-yellow · posture: full palette (deep emerald carries the hero scrim, the night panel and the footer; emerald and leaf colour two programme cards; sun yellow is the signal) · motion: GSAP + ScrollTrigger by the owner's request: hero timeline, photo drift, scroll reveals with growing charts, scrubbed ink-fill, direction-aware card hover; all off under reduced motion · contrast: pass · fold: pass
+ * imagery: photographs 6, Wikimedia Commons CC BY-SA, saved to images/ · stand-ins for the user's own photos · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, an inset photo hero with a huge word is a trend; the cards on it are this masjid's own day (the next prayer, its times, the next kajian), so it could belong to no other page */
+/* Hallmark · dropped #p-kajian, #p-subuh, #p-tpa, #p-sampah, #p-pohon, #p-surya, p-kajian, p-pohon, p-sampah, p-subuh, p-surya, p-tpa, t-kajian, t-pohon, t-sampah, t-subuh, t-surya, t-tpa, h-lingkungan, jadwal-cap · the tabs became cards and a carousel at the user's request; the sitemap now points at #subuh and the programme cards */
+/* Hallmark · dropped sampah dipilah, pohon ditanam, lingkungan, kontak, 08.00 · the moss panel heading merged into the programme cards, the footer columns became Ibadah, Program, Kas masjid and Masjid, and the Sabtu kajian time now reads 08.00 alone */
+/* Hallmark · answered F4 · three fills by design: sun yellow is the page's action, the light nav pill goes to the address, and the ink button only closes the dialog */
+/* Hallmark · dismissed 3 · the ledger cards carry no icon tiles, they are three money figures with their own charts */
+/* Hallmark · dismissed 23 · the sun-yellow day name is the one signal in the night card, the kajian a visitor plans around */
+/* Hallmark · dismissed 42 · the nav is a fixed pill group with a scroll-lit section, and the footer columns are the sitemap the owner asked for */
+/* Hallmark · waive 79 · the hero is a Poster, a full-bleed photograph with the prayer strip resting on its base 40px above the fold, so no band of empty space is left · the strip is bordered glass over the photo and the check does not count it as content */
+/* Hallmark · dismissed 40 · .btn:disabled is an inactive control, which WCAG 1.4.3 exempts; no disabled button renders on the page */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- Base additions ---------- */
+a[href], button, summary, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.on-dark :focus-visible { outline-color: var(--color-accent); }
+h1, h2, h3 { font-weight: var(--display-weight); }
+h3 { font-weight: 500; letter-spacing: -0.01em; }
+.caption { font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); }
+.on-dark .caption { color: var(--color-on-dark-2); }
+.fill {
+  padding: 0 var(--space-2xs); border: 1px dashed currentColor; border-radius: 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.skip {
+  position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill);
+  background: var(--color-ink); color: var(--color-paper); font-weight: 500; text-decoration: none;
+}
+.skip:focus-visible { top: var(--space-md); }
+.frame-wrap { padding-inline: var(--inset); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-pill);
+  font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; transform: none; background: var(--color-paper-3); border-color: var(--color-paper-3); color: var(--color-ink-2); cursor: not-allowed; }
+.btn--sun { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--sun:hover { background: var(--color-accent-press); }
+.btn--light { background: var(--color-on-dark); color: var(--color-ink); }
+.btn--light:hover { background: var(--color-paper-3); }
+.btn--line { background: transparent; color: inherit; border-color: color-mix(in oklab, currentColor 35%, transparent); }
+.btn--line:hover { background: color-mix(in oklab, currentColor 10%, transparent); border-color: currentColor; }
+.icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in oklab, var(--color-on-dark) 35%, transparent); background: transparent; color: var(--color-on-dark);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.icon-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* ---------- Nav: a pill group over the photo, a night bar once scrolled ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); color: var(--color-on-dark);
+  transition: background-color var(--dur-long) var(--ease-out);
+}
+.site-header .bar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-md);
+  min-height: 80px; max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter);
+}
+.site-header.is-stuck { background: color-mix(in oklab, var(--color-night) 94%, transparent); backdrop-filter: blur(12px); }
+.wordmark { display: inline-flex; flex-direction: column; justify-self: start; line-height: 1.1; color: inherit; text-decoration: none; }
+.wordmark small { font-size: var(--text-xs); color: var(--color-on-dark); }
+.wordmark span { font-size: var(--text-lg); letter-spacing: -0.01em; }
+.nav-links {
+  display: flex; gap: var(--space-3xs); margin: 0; padding: var(--space-2xs); list-style: none;
+  border: 1px solid color-mix(in oklab, var(--color-on-dark) 18%, transparent); border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-night) 40%, transparent);
+}
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill);
+  font-size: var(--text-sm); font-weight: 500; color: inherit; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out);
+}
+.nav-links a:hover { background: color-mix(in oklab, var(--color-on-dark) 14%, transparent); }
+.nav-links a:active { background: color-mix(in oklab, var(--color-on-dark) 22%, transparent); }
+.nav-links a.is-active { background: var(--color-accent); color: var(--color-accent-ink); }
+.nav-end { display: flex; justify-content: flex-end; }
+.nav .menu-toggle { display: none; }
+
+/* ---------- Hero: a full-bleed photograph ---------- */
+.hero {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: max(680px, 100dvh); overflow: clip; color: var(--color-on-dark); background: var(--color-night);
+}
+.hero-photo { position: absolute; inset: 0; margin: 0; z-index: 0; }
+.hero-photo > img { object-position: 50% 58%; }
+[data-slot] > img { filter: saturate(1.08) contrast(1.02); }
+.hero-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-night) 86%, transparent) 0%, color-mix(in oklab, var(--color-night) 50%, transparent) 14%, transparent 38%),
+    linear-gradient(to right, color-mix(in oklab, var(--color-night) 62%, transparent) 0%, color-mix(in oklab, var(--color-night) 28%, transparent) 40%, transparent 68%),
+    linear-gradient(to top, color-mix(in oklab, var(--color-night) 96%, transparent) 0%, color-mix(in oklab, var(--color-night) 78%, transparent) 30%, color-mix(in oklab, var(--color-night) 38%, transparent) 52%, transparent 72%);
+}
+.hero-foot {
+  position: relative; z-index: 2; display: grid; gap: var(--space-xl);
+  width: 100%; max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) var(--space-xl);
+}
+.hero h1 { max-width: 15ch; font-size: clamp(2.5rem, 4.4vw + 0.5rem, 5.25rem); line-height: 1.04; letter-spacing: -0.028em; word-spacing: 0.06em; text-wrap: balance; }
+.hero-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-xl); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); flex-shrink: 0; padding-bottom: var(--space-xs); }
+
+/* One continuous strip: next prayer, today's times, next kajian, parted by hairlines */
+.hero-bar {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch;
+  border: 1px solid color-mix(in oklab, var(--color-on-dark) 22%, transparent); border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-night) 55%, transparent); backdrop-filter: blur(14px);
+}
+.hero-bar [data-card="shalat"] { display: contents; }
+.hcard { padding: var(--space-lg) var(--space-xl); color: var(--color-on-dark); min-width: 0; }
+.hcard + .hcard, .hero-bar .kcard { border-left: 1px solid color-mix(in oklab, var(--color-on-dark) 18%, transparent); }
+.hero-bar .hcard:only-child { grid-column: 1 / 3; }
+.hcard .k { font-size: var(--text-xs); color: var(--color-on-dark-2); }
+.np-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); }
+.np-name { font-size: var(--text-lg); }
+.np-time { font-size: 2.5rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.np-count { display: block; margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--color-on-dark-2); }
+.np-track { height: 3px; margin-top: var(--space-sm); border-radius: 2px; background: color-mix(in oklab, var(--color-on-dark) 18%, transparent); overflow: hidden; }
+.np-track span { display: block; height: 100%; border-radius: 2px; background: var(--color-accent); transform-origin: left; transform: scaleX(var(--p, 0.4)); transition: transform var(--dur-long) var(--ease-out); }
+.times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.times li { display: grid; gap: var(--space-3xs); font-size: var(--text-xs); color: var(--color-on-dark-2); }
+.times b { font-size: var(--text-md); font-weight: 500; color: var(--color-on-dark); font-variant-numeric: tabular-nums; }
+.times li.is-next, .times li.is-next b { color: var(--color-accent); }
+.hero-bar .kcard { display: flex; flex-direction: column; justify-content: center; }
+.kcard h2 { margin-top: var(--space-xs); font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.01em; }
+.kcard p { font-size: var(--text-sm); color: var(--color-on-dark-2); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--section-gap-s); scroll-margin-top: var(--space-3xl); }
+#profil { padding-top: var(--space-3xl); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: var(--gap-columns); flex-wrap: wrap; margin-bottom: var(--space-xl); }
+.section-head h2 { max-width: 16ch; }
+.banner {
+  display: none; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap;
+  margin-top: var(--space-xl); padding: var(--space-md) var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card);
+  background: var(--color-paper-2); font-size: var(--text-sm);
+}
+.banner.is-shown { display: flex; }
+.banner[data-kind="error"] { color: var(--color-error); }
+
+/* About: a stack of photos beside the statement and the programmes */
+.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.about-photos { grid-column: 1 / 5; display: grid; gap: var(--space-md); position: sticky; top: var(--space-3xl); }
+.about-photos figure { aspect-ratio: 4 / 3; margin: 0; border-radius: var(--radius-photo); }
+.about-photos figure + figure { aspect-ratio: 16 / 11; }
+.about-body { grid-column: 6 / 13; }
+.statement { position: relative; max-width: 22ch; font-size: var(--text-display-s); line-height: 1.12; }
+.statement .st-ink { display: none; }
+.about-body > .caption { margin-top: var(--space-lg); }
+.programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); scroll-margin-top: var(--space-3xl); }
+.pcard {
+  display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; min-height: 240px; padding: var(--space-lg);
+  border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); scroll-margin-top: var(--space-3xl);
+  --muted: var(--color-ink-2); --fill: var(--color-emerald); --track: var(--color-paper-3);
+}
+.pcard--emerald { background: var(--color-emerald); border-color: var(--color-emerald); color: var(--color-on-dark); --muted: var(--color-on-dark); --fill: var(--color-on-dark); --track: color-mix(in oklab, var(--color-on-dark) 25%, transparent); }
+.pcard--sun { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); --muted: var(--color-ink); --fill: var(--color-ink); --track: color-mix(in oklab, var(--color-ink) 16%, transparent); }
+.pcard--leaf { background: var(--color-leaf); border-color: var(--color-leaf); color: var(--color-on-dark); --muted: var(--color-on-dark); --fill: var(--color-on-dark); --track: color-mix(in oklab, var(--color-on-dark) 28%, transparent); }
+.pcard h3 { font-size: var(--text-md); }
+.pcard [data-card] { display: flex; flex-direction: column; gap: var(--space-md); flex: 1; }
+.fig { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--space-xs); line-height: 1; }
+.fig .num { font-size: var(--text-figure); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.fig .unit { font-size: var(--text-md); font-weight: 500; color: var(--muted, var(--color-ink-2)); }
+.on-dark .fig .unit { color: var(--color-on-dark-2); }
+.pcard .viz { margin-top: auto; }
+
+.mini-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-xs); align-items: end; height: 56px; }
+.mini-cols span { display: block; border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--fill, var(--color-emerald)) 18%, transparent); }
+.mini-cols span:last-child { background: var(--fill, var(--color-emerald)); }
+.segments { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xs); }
+.segments span { height: 20px; border-radius: 4px; background: var(--track, var(--color-paper-3)); }
+.segments span.on { background: var(--fill, var(--color-emerald)); }
+.meter { height: 8px; border-radius: 4px; background: var(--track, var(--color-paper-3)); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 4px; background: var(--fill, var(--color-emerald)); }
+.meter-legend { display: flex; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--muted, var(--color-ink-2)); font-variant-numeric: tabular-nums; }
+.meter-legend b { font-weight: 500; color: inherit; }
+.pcard .meter-legend b, .lcard .meter-legend b { color: currentColor; }
+.lcard .meter-legend b { color: var(--color-ink); }
+.split-rows { margin: 0; padding: 0; list-style: none; }
+.split-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 2.5rem; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-2xs); font-size: var(--text-sm); color: var(--muted, var(--color-ink-2)); }
+.split-rows b { text-align: right; font-weight: 500; color: inherit; font-variant-numeric: tabular-nums; }
+.lcard .split-rows b { color: var(--color-ink); }
+.split-rows .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--track, var(--color-paper-3)); overflow: hidden; }
+.split-rows .bar span { display: block; height: 100%; border-radius: 3px; background: var(--fill, var(--color-emerald)); }
+
+/* Night panel: the week at the masjid */
+.night { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); min-height: 600px; padding: var(--space-2xl); border-radius: var(--radius-frame); background: var(--color-night); color: var(--color-on-dark); }
+.night-copy { grid-column: 1 / 7; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2xl); }
+.night-copy h2 { max-width: 12ch; }
+.night-copy .lead { margin-top: var(--space-md); max-width: 36ch; color: var(--color-on-dark-2); }
+.subuh { max-width: 26rem; scroll-margin-top: var(--space-3xl); }
+.subuh .fig + .caption { margin-top: var(--space-xs); }
+.cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-sm); margin-top: var(--space-lg); }
+.col { display: grid; gap: var(--space-xs); justify-items: center; }
+.col-track { position: relative; display: flex; align-items: flex-end; width: 100%; height: 80px; }
+.col-bar { width: 100%; border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--color-on-dark) 28%, transparent); }
+.col.is-hi .col-bar { background: var(--color-accent); }
+.col-val { position: absolute; left: 50%; transform: translateX(-50%); font-size: var(--text-sm); font-weight: 500; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.col-lbl { font-size: var(--text-xs); color: var(--color-on-dark-2); }
+
+.carousel { grid-column: 8 / 13; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); align-items: stretch; }
+.kaj-card { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: var(--space-sm); border-radius: var(--radius-card); background: var(--color-night-2); color: var(--color-on-dark); }
+.kaj-list { display: grid; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; flex: 1; }
+.js .kaj-list > li { grid-area: 1 / 1; }
+.kaj-list > li { display: flex; flex-direction: column; gap: var(--space-lg); }
+.kaj-photo { flex: 1 1 auto; min-height: 240px; margin: 0; border-radius: var(--radius-photo); }
+.kaj-list > li > div { padding-inline: var(--space-md); }
+.kaj-list > li > div:last-child { padding-bottom: var(--space-md); }
+.kaj-day { font-size: clamp(2rem, 2.2vw + 0.75rem, 2.75rem); line-height: 1; letter-spacing: -0.04em; color: var(--color-accent); }
+.kaj-when { margin-top: var(--space-xs); color: var(--color-on-dark-2); }
+.kaj-title { font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.01em; }
+.kaj-where { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-on-dark-2); }
+.kaj-ctrl { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.kaj-track { position: relative; flex: 1; width: 2px; min-height: 96px; border-radius: 1px; background: color-mix(in oklab, var(--color-on-dark) 20%, transparent); --thumb: 40px; }
+.kaj-thumb { position: absolute; left: 0; top: 0; width: 2px; height: var(--thumb); border-radius: 1px; background: var(--color-accent); transform: translateY(calc(var(--pos, 0) * (var(--track-h, 120px) - var(--thumb)))); transition: transform var(--dur-long) var(--ease-out); }
+
+/* Ledger: three light cards */
+.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.lcard { display: flex; flex-direction: column; gap: var(--space-lg); min-width: 0; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); scroll-margin-top: var(--space-3xl); --fill: var(--color-emerald); }
+.lcard h3 { font-size: var(--text-md); }
+.lcard [data-card] { display: flex; flex-direction: column; gap: var(--space-lg); flex: 1; }
+.line { position: relative; height: 96px; margin-right: var(--space-xs); border-bottom: 1px solid var(--color-paper-3); }
+.line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line-dot { position: absolute; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--color-emerald); box-shadow: 0 0 0 4px var(--color-paper-2); }
+.line-axis { display: flex; justify-content: space-between; margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-ink-2); }
+.push { margin-top: auto; }
+
+/* Visit: a collage beside the address */
+.visit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.collage { grid-column: 1 / 8; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--space-md); height: 560px; }
+.collage figure { margin: 0; border-radius: var(--radius-photo); }
+.collage .big { grid-column: 2; grid-row: 1 / 3; }
+.visit-copy { grid-column: 9 / 13; }
+.visit-copy .lead { margin-top: var(--space-md); color: var(--color-ink-2); }
+.contact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-md); margin: var(--space-xl) 0; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); font-size: var(--text-sm); }
+.contact-note { margin: calc(-1 * var(--space-md)) 0 var(--space-xl); }
+.contact dt { color: var(--color-ink-2); }
+.contact dd { margin: 0; }
+
+/* States */
+.state { font-size: var(--text-md); line-height: 1.5; max-width: 40ch; }
+.state-error strong { display: block; font-weight: 500; }
+.state-error { color: var(--color-error); }
+.on-dark .state-error { color: var(--color-on-dark); }
+.state-loading { display: flex; flex-direction: column; gap: var(--space-sm); }
+.state-loading i { display: block; height: 14px; border-radius: 7px; background: color-mix(in oklab, currentColor 18%, transparent); }
+.state-loading i:first-of-type { width: 45%; height: 44px; }
+
+/* Footer: a night card with the ayat and the sitemap */
+.site-footer { margin-top: var(--section-gap-s); background: var(--color-night); color: var(--color-on-dark); scroll-margin-top: var(--space-3xl); }
+.foot-inner { max-width: var(--container); margin-inline: auto; padding: var(--space-3xl) var(--gutter) var(--space-xl); }
+.foot-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: var(--gap-columns); }
+.foot-top .mast { font-size: var(--text-section); line-height: 1; letter-spacing: -0.03em; }
+.foot-top .mast small { display: block; margin-bottom: var(--space-xs); font-size: var(--text-md); letter-spacing: 0; color: var(--color-on-dark-2); }
+.ayat { font-family: var(--font-outlier); font-size: 1.75rem; line-height: 1.9; text-align: right; }
+.ayat-tr { margin-top: var(--space-xs); margin-left: auto; max-width: 52ch; font-size: var(--text-sm); color: var(--color-on-dark-2); text-align: right; }
+.sitemap { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid color-mix(in oklab, var(--color-on-dark) 16%, transparent); }
+.sitemap > h2 { font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-on-dark-2); }
+.sitemap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-lg); }
+.sitemap h3 { margin-bottom: var(--space-xs); font-size: var(--text-lg); font-weight: 400; }
+.sitemap ul { margin: 0; padding: 0; list-style: none; }
+.sitemap li { font-size: var(--text-sm); }
+.sitemap a, .sitemap button {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none;
+  color: var(--color-on-dark-2); font: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em;
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+}
+.sitemap a:hover, .sitemap button:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.sitemap a:active, .sitemap button:active { color: var(--color-on-dark); }
+.foot-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: end; align-items: center; gap: var(--space-md) var(--gap-columns); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-on-dark) 16%, transparent); font-size: var(--text-sm); color: var(--color-on-dark-2); }
+.foot-meta a { color: inherit; text-underline-offset: 0.2em; }
+.foot-meta a:hover { color: var(--color-on-dark); }
+.foot-meta .to-top { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Dialog */
+dialog { width: min(480px, calc(100% - var(--space-xl))); padding: var(--space-xl); border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+dialog::backdrop { background: color-mix(in oklab, var(--color-night) 60%, transparent); }
+dialog h2 { margin-bottom: var(--space-xs); font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.01em; }
+dialog p { color: var(--color-ink-2); }
+dialog dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-md); margin: var(--space-lg) 0; }
+dialog dt { color: var(--color-ink-2); }
+dialog dd { margin: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; }
+dialog .btn--ink { background: var(--color-ink); color: var(--color-paper); }
+dialog .btn--ink:hover { background: var(--color-night-2); }
+
+/* ---------- Motion (GSAP + ScrollTrigger; every tween runs only under prefers-reduced-motion: no-preference) ---------- */
+@keyframes swap-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.grow-y { transform-origin: bottom; }
+.grow-x { transform-origin: left; }
+.js .kaj-list > li:not([hidden]) { animation: swap-in var(--dur-long) var(--ease-out) both; }
+
+/* The statement fills with ink as it is read (GSAP scrub sets the clip) */
+.statement.is-scrub .st-base { color: color-mix(in oklab, var(--color-ink) 20%, var(--color-paper)); }
+.statement.is-scrub .st-ink { display: block; position: absolute; inset: 0; color: var(--color-ink); clip-path: inset(0 0 100% 0); }
+
+/* Lines: column guides behind the page, and a rule that opens each section */
+main, .site-footer { position: relative; z-index: 1; }
+.page-lines { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.page-lines__inner { display: flex; justify-content: space-between; height: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.page-lines span { width: 1px; height: 100%; background: color-mix(in oklab, var(--color-ink) 7%, transparent); transform-origin: top; }
+.sec-rule { display: block; grid-column: 1 / -1; height: 1px; margin-bottom: var(--space-2xl); background: color-mix(in oklab, var(--color-ink) 16%, transparent); transform-origin: left; }
+
+/* Card hover: a fill enters from the side the pointer came in, leaves by the side it went out */
+.has-hover { position: relative; overflow: clip; }
+.has-hover > :not(.hover-fill) { position: relative; z-index: 1; }
+.hover-fill { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; background: var(--hover-fill, color-mix(in oklab, var(--color-emerald) 8%, transparent)); }
+.pcard--emerald, .pcard--leaf, .kaj-card { --hover-fill: color-mix(in oklab, var(--color-on-dark) 12%, transparent); }
+.pcard--sun { --hover-fill: color-mix(in oklab, var(--color-ink) 8%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .kaj-list > li:not([hidden]) { animation: none; }
+  .site-header, .btn, .icon-btn, .nav-links a, .sitemap a, .sitemap button, .np-track span, .kaj-thumb { transition: none; }
+  .btn:active, .icon-btn:active { transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 64rem) {
+  .visit { row-gap: var(--space-xl); }
+  .hero-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-bar .kcard { grid-column: 1 / -1; border-left: 0; border-top: 1px solid color-mix(in oklab, var(--color-on-dark) 18%, transparent); }
+  .about-photos { position: static; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-photos figure + figure { aspect-ratio: 4 / 3; }
+  .about-body { grid-column: 1 / -1; }
+  .night-copy, .carousel { grid-column: 1 / -1; }
+  .ledger { grid-template-columns: minmax(0, 1fr); }
+  .collage, .visit-copy { grid-column: 1 / -1; }
+  .collage { height: 460px; }
+}
+@media (max-width: 60rem) {
+  .nav .menu-toggle { display: inline-flex; }
+  .nav-links {
+    display: none; position: absolute; inset: calc(72px + var(--space-xs)) 0 auto 0; flex-direction: column; padding: var(--space-xs);
+    border-radius: var(--radius-card); background: var(--color-night);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav { position: relative; grid-column: 2; }
+  .site-header .bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .nav-end { display: none; }
+  .night { padding: var(--space-xl) var(--space-lg); }
+  .foot-top { grid-template-columns: minmax(0, 1fr); }
+  .ayat, .ayat-tr { text-align: left; margin-left: 0; }
+  .sitemap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-meta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .page-lines span:nth-child(2), .page-lines span:nth-child(4) { display: none; }
+  .programs { grid-template-columns: minmax(0, 1fr); }
+  .pcard { min-height: 0; }
+  .hero-head { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
+  .hero-actions { padding-bottom: 0; }
+  .hero-bar { grid-template-columns: minmax(0, 1fr); }
+  .hero-bar .hcard + .hcard, .hero-bar .kcard { grid-column: auto; border-left: 0; border-top: 1px solid color-mix(in oklab, var(--color-on-dark) 18%, transparent); }
+  .hero-bar .hcard:only-child { grid-column: auto; }
+  .hcard { padding: var(--space-md) var(--space-lg); }
+  .times { gap: var(--space-2xs); }
+  .hero { min-height: 0; padding-top: calc(80px + var(--space-lg)); }
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#isi">Langsung ke isi</a>
+<div class="page-lines" aria-hidden="true"><div class="page-lines__inner"><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<header class="site-header on-dark">
+  <div class="bar">
+    <a class="wordmark" href="#top" aria-label="Masjid Jami Darul Fallah, ke atas halaman">
+      <small>Masjid Jami</small>
+      <span>Darul Fallah</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="btn btn--line menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul class="nav-links" id="nav-list">
+        <li><a href="#profil">Tentang</a></li>
+        <li><a href="#ibadah">Ibadah</a></li>
+        <li><a href="#infak">Kas masjid</a></li>
+        <li><a href="#lingkungan">Lingkungan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="btn btn--light" href="#kontak">Lokasi masjid</a>
+    </div>
+  </div>
+</header>
+
+<main id="isi">
+  <div class="frame-wrap">
+    <section class="hero on-dark" aria-labelledby="judul">
+      <figure class="hero-photo" data-slot="hero" data-alt="Foto Masjid Darul Fallah dari pelataran, pagi hari, dengan pepohonan di sekitarnya">
+        <img src="images/masjid-luar-1920.jpg" srcset="images/masjid-luar-1280.jpg 1280w, images/masjid-luar-1920.jpg 1920w" sizes="100vw" width="1920" height="1371" alt="Masjid beratap tumpang di antara pepohonan, foto ilustrasi" fetchpriority="high">
+      </figure>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-foot">
+        <div class="hero-head">
+          <h1 id="judul" data-settle style="--i:0">Teduh untuk ibadah, hijau untuk warga</h1>
+          <div class="hero-actions" data-settle style="--i:1">
+            <button class="btn btn--sun" type="button" data-open-infak>Cara berinfak</button>
+          </div>
+        </div>
+
+        <div class="hero-bar" id="jadwal" data-settle style="--i:2">
+          <div data-card="shalat" data-wrap="hcard">
+            <div class="hcard">
+              <p class="k">Shalat berikutnya</p>
+              <p class="np-row"><span class="np-name">Ashar</span><span class="np-time">15.12</span></p>
+              <span class="np-count" aria-live="polite"></span>
+              <div class="np-track" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="hcard">
+              <p class="k">Jadwal hari ini (contoh)</p>
+              <ol class="times">
+                <li data-time="04:08">Subuh<b>04.08</b></li>
+                <li data-time="11:46">Dzuhur<b>11.46</b></li>
+                <li data-time="15:12">Ashar<b>15.12</b></li>
+                <li data-time="18:05">Maghrib<b>18.05</b></li>
+                <li data-time="19:19">Isya<b>19.19</b></li>
+              </ol>
+            </div>
+          </div>
+          <article class="hcard kcard" aria-labelledby="k-next">
+            <p class="k">Kajian berikutnya</p>
+            <h2 id="k-next">Fiqih muamalah</h2>
+            <p class="k-when">Rabu, ba’da isya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <div class="banner" id="banner" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Tentang -->
+  <section class="section" id="profil" aria-labelledby="h-profil">
+    <div class="container about">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="about-photos" data-reveal>
+        <figure data-slot="tentang-1" data-alt="Kegiatan warga di Masjid Darul Fallah">
+          <img src="images/atap-surya-1280.jpg" width="1280" height="960" alt="Atap panel surya di antara sawah hijau, foto ilustrasi" loading="lazy" decoding="async">
+        </figure>
+        <figure data-slot="tentang-2" data-alt="Bibit pohon dari program penghijauan masjid">
+          <img src="images/bibit-960.jpg" width="960" height="1200" alt="Bibit tanaman berdaun hijau, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 50% 40%">
+        </figure>
+      </div>
+      <div class="about-body">
+        <h2 class="statement" id="h-profil"><span class="st-base">Sejak 1987, masjid ini menjadi tempat warga shalat, mengaji, menyetor sampah, dan menanam pohon.</span><span class="st-ink" aria-hidden="true">Sejak 1987, masjid ini menjadi tempat warga shalat, mengaji, menyetor sampah, dan menanam pohon.</span></h2>
+        <p class="caption">Angka di halaman ini data contoh, bukan laporan resmi masjid.</p>
+
+        <div class="programs" id="lingkungan">
+          <article class="pcard pcard--emerald" id="program-tpa" aria-labelledby="h-tpa" data-reveal style="--i:0">
+            <h3 id="h-tpa">TPA anak</h3>
+            <div data-card="tpa">
+              <p class="fig"><span class="num">64</span><span class="unit">santri</span></p>
+              <ul class="split-rows viz" aria-label="Santri per jenjang">
+                <li>Iqro 1-3<b>28</b><span class="bar" aria-hidden="true"><span class="grow-x" style="width:100%;--j:0"></span></span></li>
+                <li>Al-Qur’an<b>15</b><span class="bar" aria-hidden="true"><span class="grow-x" style="width:54%;--j:1"></span></span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="pcard pcard--sun" id="program-sampah" aria-labelledby="h-sampah" data-reveal style="--i:1">
+            <h3 id="h-sampah">Bank sampah</h3>
+            <div data-card="sampah">
+              <p class="fig"><span class="num">412</span><span class="unit">kg bulan ini</span></p>
+              <div class="mini-cols viz" role="img" aria-label="Sampah dipilah per bulan dalam kilogram: Juni 286, Juli 301, Agustus 334, September 352, Oktober 389, November 412">
+                <span class="grow-y" style="height:69%;--j:0"></span><span class="grow-y" style="height:73%;--j:1"></span><span class="grow-y" style="height:81%;--j:2"></span><span class="grow-y" style="height:85%;--j:3"></span><span class="grow-y" style="height:94%;--j:4"></span><span class="grow-y" style="height:100%;--j:5"></span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard pcard--leaf" id="program-pohon" aria-labelledby="h-pohon" data-reveal style="--i:2">
+            <h3 id="h-pohon">Penghijauan</h3>
+            <div data-card="pohon">
+              <p class="fig"><span class="num">90</span><span class="unit">dari 120 pohon</span></p>
+              <div class="segments viz" role="img" aria-label="90 dari 120 pohon sudah ditanam">
+                <span class="on grow-x" style="--j:0"></span><span class="on grow-x" style="--j:1"></span><span class="on grow-x" style="--j:2"></span><span class="on grow-x" style="--j:3"></span><span class="on grow-x" style="--j:4"></span><span class="on grow-x" style="--j:5"></span><span class="on grow-x" style="--j:6"></span><span class="on grow-x" style="--j:7"></span><span class="on grow-x" style="--j:8"></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" id="program-surya" aria-labelledby="h-surya" data-reveal style="--i:3">
+            <h3 id="h-surya">Panel surya</h3>
+            <div data-card="surya">
+              <p class="fig"><span class="num">1.240</span><span class="unit">kWh bulan ini</span></p>
+              <div class="viz">
+                <div class="meter" role="progressbar" aria-label="Bagian kebutuhan listrik masjid dari panel surya" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><span class="grow-x" style="width:38%"></span></div>
+                <p class="meter-legend"><span><b>38%</b> kebutuhan listrik</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ibadah -->
+  <section class="section" id="ibadah" aria-labelledby="h-ibadah">
+    <div class="container">
+      <div class="night on-dark" data-reveal>
+        <div class="night-copy">
+          <div class="subuh" id="subuh" data-card="subuh">
+            <p class="fig"><span class="num">129</span><span class="unit">jamaah Subuh tiap pagi</span></p>
+            <p class="caption">Rata-rata 7 hari, paling ramai Jumat.</p>
+            <div class="cols" role="img" aria-label="Jamaah Subuh per hari: Senin 118, Selasa 104, Rabu 121, Kamis 126, Jumat 158, Sabtu 142, Ahad 135">
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:75%;--j:0"></span></div><span class="col-lbl">Sen</span></div>
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:66%;--j:1"></span></div><span class="col-lbl">Sel</span></div>
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:77%;--j:2"></span></div><span class="col-lbl">Rab</span></div>
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:80%;--j:3"></span></div><span class="col-lbl">Kam</span></div>
+              <div class="col is-hi"><div class="col-track"><span class="col-val" style="bottom:calc(100% + 4px)">158</span><span class="col-bar grow-y" style="height:100%;--j:4"></span></div><span class="col-lbl">Jum</span></div>
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:90%;--j:5"></span></div><span class="col-lbl">Sab</span></div>
+              <div class="col"><div class="col-track"><span class="col-bar grow-y" style="height:85%;--j:6"></span></div><span class="col-lbl">Ahd</span></div>
+            </div>
+          </div>
+          <div>
+            <h2 id="h-ibadah">Pekan ini di masjid</h2>
+            <p class="lead">Empat kajian dan TPA anak, terbuka untuk warga.</p>
+          </div>
+        </div>
+
+        <div class="carousel" aria-roledescription="carousel" aria-label="Kajian pekan ini">
+          <div class="kaj-card">
+            <ol class="kaj-list" data-card="kajian" aria-live="polite">
+              <li data-dow="1"><figure class="kaj-photo" data-slot="kajian-tahsin" data-alt="Foto kegiatan: Tahsin Al-Qur’an dewasa"><img src="images/tahsin-1280.jpg" width="1280" height="853" alt="Dua jamaah membaca Al-Qur’an bersama di pelataran masjid, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 50% 55%"></figure><div><p class="kaj-day">Senin</p><p class="kaj-when">Ba’da Maghrib</p></div><div><p class="kaj-title">Tahsin Al-Qur’an dewasa</p><p class="kaj-where">Ruang utama</p></div></li>
+              <li data-dow="1,2,3,4"><figure class="kaj-photo" data-slot="kajian-tpa" data-alt="Foto kegiatan: TPA anak"><img src="images/tpa-1280.jpg" width="1280" height="853" alt="Siswa berseragam belajar mengaji bersama ustadz di serambi masjid, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 45% 50%"></figure><div><p class="kaj-day">Senin-Kamis</p><p class="kaj-when">Ba’da Ashar</p></div><div><p class="kaj-title">TPA anak</p><p class="kaj-where">Serambi</p></div></li>
+              <li data-dow="3"><figure class="kaj-photo" data-slot="kajian-muamalah" data-alt="Foto kegiatan: Fiqih muamalah"><img src="images/serambi-1280.jpg" width="1280" height="853" alt="Serambi masjid tempat kajian berlangsung, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 50% 60%"></figure><div><p class="kaj-day">Rabu</p><p class="kaj-when">Ba’da Isya</p></div><div><p class="kaj-title">Fiqih muamalah</p><p class="kaj-where">Serambi</p></div></li>
+              <li data-dow="4"><figure class="kaj-photo" data-slot="kajian-tafsir" data-alt="Foto kegiatan: Tafsir juz 30"><img src="images/tafsir-1280.jpg" width="1280" height="961" alt="Jamaah membaca mushaf di atas karpet masjid, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 45% 45%"></figure><div><p class="kaj-day">Kamis</p><p class="kaj-when">Ba’da Maghrib</p></div><div><p class="kaj-title">Tafsir juz 30</p><p class="kaj-where">Ruang utama</p></div></li>
+              <li data-dow="6"><figure class="kaj-photo" data-slot="kajian-air" data-alt="Foto kegiatan: Fiqih air dan bersuci"><img src="images/bibit-960.jpg" width="960" height="1200" alt="Bibit tanaman di kebun masjid, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 50% 40%"></figure><div><p class="kaj-day">Sabtu</p><p class="kaj-when">08.00</p></div><div><p class="kaj-title">Fiqih air dan bersuci</p><p class="kaj-where">Kebun masjid</p></div></li>
+            </ol>
+          </div>
+          <div class="kaj-ctrl">
+            <button class="icon-btn" type="button" data-kaj="prev" aria-label="Kegiatan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+            <div class="kaj-track" aria-hidden="true"><span class="kaj-thumb"></span></div>
+            <button class="icon-btn" type="button" data-kaj="next" aria-label="Kegiatan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kas masjid -->
+  <section class="section" id="infak" aria-labelledby="h-infak">
+    <div class="container">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="section-head" data-reveal>
+        <h2 id="h-infak">Kas masjid, dibuka setiap bulan</h2>
+        <p class="caption">Laporan November 2026 (contoh)</p>
+      </div>
+      <div class="ledger">
+        <article class="lcard" id="saldo" aria-labelledby="h-kas" data-reveal style="--i:0">
+          <h3 id="h-kas">Saldo kas</h3>
+          <div data-card="kas">
+            <p class="fig"><span class="unit">Rp</span><span class="num">48,6</span><span class="unit">juta</span></p>
+            <div>
+              <div class="line" role="img" aria-label="Saldo akhir bulan dalam juta rupiah: Juni 39,2, Juli 41,0, Agustus 40,3, September 43,8, Oktober 45,1, November 48,6">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,83.9 20,69.4 40,75 60,46.8 80,36.3 100,8.1" fill="none" stroke="var(--color-emerald)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                <span class="line-dot" style="left:100%;top:8.1%"></span>
+              </div>
+              <div class="line-axis"><span>Juni</span><span>November</span></div>
+            </div>
+            <p class="caption push">Naik Rp 9,4 juta sejak Juni.</p>
+          </div>
+        </article>
+        <article class="lcard" id="renovasi" aria-labelledby="h-wudhu" data-reveal style="--i:1">
+          <h3 id="h-wudhu">Renovasi tempat wudhu</h3>
+          <div data-card="wudhu">
+            <p class="fig"><span class="num">62</span><span class="unit">% terkumpul</span></p>
+            <div>
+              <div class="meter" role="progressbar" aria-label="Dana renovasi tempat wudhu" aria-valuemin="0" aria-valuemax="120" aria-valuenow="74.4" aria-valuetext="Rp 74,4 juta dari Rp 120 juta"><span class="grow-x" style="width:62%"></span></div>
+              <p class="meter-legend"><span><b>Rp 74,4 jt</b> masuk</span><span>target Rp 120 jt</span></p>
+            </div>
+            <button class="btn btn--line push" type="button" data-open-infak>Ikut berdonasi</button>
+          </div>
+        </article>
+        <article class="lcard" id="pemakaian" aria-labelledby="h-keluar" data-reveal style="--i:2">
+          <h3 id="h-keluar">Infak November dipakai untuk</h3>
+          <div data-card="keluar">
+            <p class="fig"><span class="unit">Rp</span><span class="num">18,3</span><span class="unit">juta</span></p>
+            <ul class="split-rows" aria-label="Pengeluaran November dalam juta rupiah">
+              <li>Operasional<b>7,9</b><span class="bar" aria-hidden="true"><span class="grow-x" style="width:100%;--j:0"></span></span></li>
+              <li>Renovasi<b>5,6</b><span class="bar" aria-hidden="true"><span class="grow-x" style="width:71%;--j:1"></span></span></li>
+              <li>Sosial dan pendidikan<b>4,8</b><span class="bar" aria-hidden="true"><span class="grow-x" style="width:61%;--j:2"></span></span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section class="section" id="kontak" aria-labelledby="h-kontak">
+    <div class="container visit">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="collage" data-reveal>
+        <figure data-slot="kontak-1" data-alt="Serambi Masjid Darul Fallah">
+          <img src="images/serambi-1280.jpg" width="1280" height="853" alt="Serambi masjid dengan tiang kayu dan dinding hijau, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 40% 60%">
+        </figure>
+        <figure data-slot="kontak-2" data-alt="Panel surya di atap Masjid Darul Fallah">
+          <img src="images/surya-1280.jpg" width="1280" height="854" alt="Deretan panel surya di atas taman, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 60% 55%">
+        </figure>
+        <figure class="big" data-slot="kontak-utama" data-alt="Masjid Darul Fallah dari jalan depan">
+          <img src="images/surau-1280.jpg" width="1280" height="1656" alt="Surau di antara pohon kelapa, foto ilustrasi" loading="lazy" decoding="async" style="object-position: 50% 70%">
+        </figure>
+      </div>
+      <div class="visit-copy" data-reveal style="--i:1">
+        <h2 id="h-kontak">Datang ke masjid</h2>
+        <p class="lead">Untuk shalat, mengaji, atau menyetor sampah.</p>
+        <dl class="contact">
+          <dt>Alamat</dt><dd data-sample>Jl. Contoh Raya No. 12, Kelurahan Sukamaju, Kota Contoh 40123</dd>
+          <dt>Sekretariat</dt><dd>WhatsApp 0812-0000-0000</dd>
+        </dl>
+        <p class="caption contact-note">Alamat dan nomor di atas contoh, belum data asli masjid.</p>
+        <a class="btn btn--line" href="#jadwal">Jadwal shalat hari ini</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="mast"><small>Masjid Jami</small>Darul Fallah</p>
+      <div>
+        <p class="ayat" lang="ar" dir="rtl">إِنَّمَا يَعْمُرُ مَسَاجِدَ ٱللَّهِ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ</p>
+        <p class="ayat-tr">“Yang memakmurkan masjid-masjid Allah hanyalah orang-orang yang beriman kepada Allah dan hari akhir.” (QS At-Taubah: 18)</p>
+      </div>
+    </div>
+
+    <nav class="sitemap" aria-labelledby="h-sitemap">
+      <h2 id="h-sitemap">Peta situs</h2>
+      <div class="sitemap-grid">
+        <div>
+          <h3>Ibadah</h3>
+          <ul>
+            <li><a href="#jadwal">Jadwal shalat</a></li>
+            <li><a href="#ibadah">Kajian pekan ini</a></li>
+            <li><a href="#subuh">Jamaah Subuh</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Program</h3>
+          <ul>
+            <li><a href="#program-tpa">TPA anak</a></li>
+            <li><a href="#program-sampah">Bank sampah</a></li>
+            <li><a href="#program-pohon">Penghijauan</a></li>
+            <li><a href="#program-surya">Panel surya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kas masjid</h3>
+          <ul>
+            <li><a href="#saldo">Saldo kas</a></li>
+            <li><a href="#renovasi">Renovasi wudhu</a></li>
+            <li><a href="#pemakaian">Pemakaian infak</a></li>
+            <li><button type="button" data-open-infak>Cara berinfak</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Masjid</h3>
+          <ul>
+            <li><a href="#profil">Tentang masjid</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#top">Kembali ke atas</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Kredit foto ilustrasi (CC BY-SA, Wikimedia Commons), dicatat di sini selama foto belum diganti: Foto ilustrasi, bukan foto masjid ini: Masjid Soko Tunggal dan serambinya, serta Surau Tajau, oleh CEphoto, Uwe Aranas (CC BY-SA 3.0); atap surya oleh Matti Blume, bibit oleh Timothy A. Gonsalves, dan panel surya oleh Dllu (CC BY-SA 4.0), membaca Al-Qur’an oleh Dikyedarling, membaca mushaf oleh Muhamad Izzul Fiqih, dan belajar mengaji oleh Galeri ega (CC BY-SA 4.0). Semua dari Wikimedia Commons. -->
+  </div>
+</footer>
+
+<dialog id="dlg-infak" aria-labelledby="dlg-infak-title">
+  <h2 id="dlg-infak-title">Cara berinfak</h2>
+  <p>Rekening di bawah ini contoh. Rekening resmi masjid akan menggantikannya sebelum halaman tayang.</p>
+  <dl>
+    <dt>Rekening</dt><dd>Bank Contoh 000-000-0000</dd>
+    <dt>Atas nama</dt><dd>Masjid Jami Darul Fallah</dd>
+  </dl>
+  <div class="dialog-actions">
+    <button class="btn btn--ink" type="button" data-close>Tutup</button>
+  </div>
+</dialog>
+
+<script>
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Pesan saat data kosong: sebab dan langkah berikutnya. */
+const EMPTY = {
+  shalat:  "Jadwal shalat bulan ini belum diunggah. Pengurus mengunggahnya setiap awal bulan.",
+  kajian:  "Belum ada kajian terjadwal pekan ini. Jadwal baru diumumkan setiap Jumat.",
+  subuh:   "Belum ada hitungan jamaah Subuh pekan ini. Petugas mencatatnya setiap pagi.",
+  tpa:     "Pendaftaran santri TPA belum dibuka.",
+  kas:     "Laporan kas bulan ini belum ditutup. Bendahara menutupnya tanggal 5.",
+  wudhu:   "Penggalangan dana renovasi belum dibuka.",
+  keluar:  "Belum ada pengeluaran tercatat bulan ini.",
+  sampah:  "Belum ada setoran bank sampah bulan ini. Setoran dibuka setiap Ahad pagi.",
+  pohon:   "Belum ada pohon tercatat. Penanaman pertama dijadwalkan musim hujan.",
+  surya:   "Data meteran panel surya bulan ini belum dibaca."
+};
+
+const cards = [...document.querySelectorAll("[data-card]")];
+const FULL = new Map(cards.map(el => [el, el.innerHTML]));
+const banner = document.getElementById("banner");
+const loadingHTML = `<div class="state-loading" role="status"><span class="visually-hidden">Memuat data</span><i></i><i></i><i style="width:80%"></i></div>`;
+const errorHTML = `<div class="state state-error" role="alert"><strong>Data belum bisa dimuat.</strong>Periksa koneksi, lalu tekan Muat ulang data.</div>`;
+const wrap = (el, html) => el.tagName === "OL" ? `<li>${html}</li>` : el.dataset.wrap === "hcard" ? `<div class="hcard">${html}</div>` : html;
+
+function renderAll(mode) {
+  cards.forEach(el => {
+    const key = el.dataset.card;
+    if (mode === "loading") el.innerHTML = wrap(el, loadingHTML);
+    else if (mode === "error") el.innerHTML = wrap(el, errorHTML);
+    else if (mode === "empty") el.innerHTML = wrap(el, `<p class="state">${EMPTY[key]}</p>`);
+    else el.innerHTML = FULL.get(el);
+  });
+  if (mode === "ready") { markNextPrayer(); carousel.reset(); }
+  else carousel.reset();
+}
+
+function showBanner(kind, html) {
+  banner.dataset.kind = kind;
+  banner.innerHTML = html;
+  banner.classList.add("is-shown");
+}
+
+/* Shalat berikutnya: dihitung dari jam perangkat, dengan progres sejak shalat sebelumnya. */
+function markNextPrayer() {
+  const items = [...document.querySelectorAll('[data-card="shalat"] li[data-time]')];
+  if (!items.length) return;
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  let idx = items.findIndex(li => toMin(li.dataset.time) > mins);
+  const tomorrow = idx === -1;
+  if (tomorrow) idx = 0;
+  const nextAt = toMin(items[idx].dataset.time) + (tomorrow ? 1440 : 0);
+  const prevAt = idx === 0 ? toMin(items[items.length - 1].dataset.time) - (tomorrow ? 0 : 1440) : toMin(items[idx - 1].dataset.time);
+  const diff = nextAt - mins;
+  const span = Math.max(1, nextAt - prevAt);
+  const h = Math.floor(diff / 60), m = diff % 60;
+  items.forEach((li, i) => { li.classList.toggle("is-next", i === idx); li.toggleAttribute("aria-current", i === idx); });
+  const root = document.querySelector('[data-card="shalat"]');
+  root.querySelector(".np-name").textContent = items[idx].firstChild.textContent.trim() + (tomorrow ? " besok" : "");
+  root.querySelector(".np-time").textContent = items[idx].dataset.time.replace(":", ".");
+  root.querySelector(".np-count").textContent = `${h ? h + " jam " : ""}${m} menit lagi`;
+  root.querySelector(".np-track").style.setProperty("--p", Math.min(1, Math.max(0, 1 - diff / span)).toFixed(3));
+}
+
+/* Carousel kajian: tombol atas dan bawah, mulai dari kajian terdekat hari ini. */
+const carousel = (() => {
+  const ctrl = document.querySelector(".kaj-ctrl");
+  const track = document.querySelector(".kaj-track");
+  const thumb = document.querySelector(".kaj-thumb");
+  let i = 0;
+  const items = () => [...document.querySelectorAll('[data-card="kajian"] > li[data-dow]')];
+  function show(n) {
+    const list = items();
+    ctrl.hidden = list.length < 2;
+    if (!list.length) return;
+    i = (n + list.length) % list.length;
+    list.forEach((li, k) => { li.hidden = k !== i; });
+    track.style.setProperty("--track-h", track.clientHeight + "px");
+    thumb.style.setProperty("--pos", list.length > 1 ? i / (list.length - 1) : 0);
+  }
+  function nextIndex() {
+    const today = new Date().getDay();
+    const list = items();
+    for (let d = 0; d < 7; d++) {
+      const dow = (today + d) % 7;
+      const k = list.findIndex(li => li.dataset.dow.split(",").map(Number).includes(dow) && li.dataset.dow.indexOf(",") === -1);
+      if (k !== -1) return k;
+    }
+    return 0;
+  }
+  function syncHeroCard() {
+    const list = items();
+    const li = list[nextIndex()];
+    if (!li) return;
+    document.getElementById("k-next").textContent = li.querySelector(".kaj-title").textContent;
+    document.querySelector(".kcard .k-when").textContent = `${li.querySelector(".kaj-day").textContent}, ${li.querySelector(".kaj-when").textContent.toLowerCase()}`;
+  }
+  ctrl.addEventListener("click", e => {
+    const b = e.target.closest("[data-kaj]");
+    if (b) show(i + (b.dataset.kaj === "next" ? 1 : -1));
+  });
+  addEventListener("resize", () => show(i), { passive: true });
+  return { reset() { show(nextIndex()); }, syncHeroCard };
+})();
+
+/* ?state= hanya untuk pratinjau desain. */
+const STATE = new URLSearchParams(location.search).get("state");
+if (STATE === "loading") {
+  renderAll("loading");
+  showBanner("info", `<span>Pratinjau: tampilan saat data sedang dimuat.</span><a class="btn btn--line" href="?">Tampilkan data</a>`);
+} else if (STATE === "empty") {
+  renderAll("empty");
+  showBanner("info", `<span>Pratinjau: tampilan saat laporan bulan ini belum diisi.</span><a class="btn btn--line" href="?">Tampilkan data contoh</a>`);
+} else if (STATE === "error") {
+  renderAll("error");
+  showBanner("error", `<span>Data laporan belum bisa diambil. Coba muat ulang beberapa saat lagi.</span><button class="btn btn--line" type="button" id="retry">Muat ulang data</button>`);
+  document.getElementById("retry").addEventListener("click", () => {
+    banner.classList.remove("is-shown");
+    renderAll("loading");
+    setTimeout(() => renderAll("ready"), 400);
+  });
+} else {
+  markNextPrayer();
+  carousel.reset();
+  carousel.syncHeroCard();
+  setInterval(markNextPrayer, 30000);
+}
+
+/* Nav: bar hijau tua setelah scroll, bagian yang sedang dibaca menyala kuning. */
+const header = document.querySelector(".site-header");
+let ticking = false;
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const clearActive = () => navLinks.forEach(a => { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
+const syncHeader = () => {
+  header.classList.toggle("is-stuck", window.scrollY > 40);
+  if (window.scrollY < window.innerHeight * 0.5) clearActive();
+  ticking = false;
+};
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(syncHeader); } }, { passive: true });
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting || window.scrollY < window.innerHeight * 0.5) return;
+    navLinks.forEach(a => {
+      const on = a.getAttribute("href") === "#" + en.target.id;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+}
+syncHeader();
+
+/* Dialog infak: Escape menutup bawaan <dialog>, fokus kembali ke pembuka. */
+const dlg = document.getElementById("dlg-infak");
+let opener = null;
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-open-infak]");
+  if (btn) { opener = btn; dlg.showModal(); }
+});
+dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { if (opener) opener.focus(); });
+
+/* Menu ponsel */
+const toggle = document.querySelector(".menu-toggle");
+const navList = document.getElementById("nav-list");
+const closeMenu = () => { toggle.setAttribute("aria-expanded", "false"); navList.classList.remove("is-open"); syncHeader(); };
+toggle.addEventListener("click", () => {
+  const open = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!open));
+  navList.classList.toggle("is-open", !open);
+  if (!open) header.classList.add("is-stuck"); else syncHeader();
+});
+navList.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && navList.classList.contains("is-open")) { closeMenu(); toggle.focus(); }
+});
+</script>
+<script>
+/* GSAP + ScrollTrigger. Semua tween hanya jalan bila pengguna tidak meminta gerak dikurangi.
+   Bila skrip GSAP gagal dimuat, tidak ada yang disembunyikan: halaman tampil apa adanya. */
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  const ease = "power3.out";
+  const reveal = (targets, vars, trigger, start = "top 85%") =>
+    gsap.from(targets, { ...vars, scrollTrigger: { trigger: trigger || targets, start, once: true } });
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    /* Garis panduan kolom: digambar dari atas saat halaman dibuka */
+    gsap.from(".page-lines span", { scaleY: 0, duration: 1.8, ease: "power3.inOut", stagger: 0.12 });
+
+    /* Hero: foto masuk pelan, lalu judul, tombol, dan strip jadwal */
+    const hero = gsap.timeline({ defaults: { ease } });
+    hero.from(".hero-photo img", { scale: 1.14, duration: 2.4, ease: "power2.out" }, 0)
+        .from(".hero h1", { y: 60, opacity: 0, duration: 1.2 }, 0.3)
+        .from(".hero-actions", { x: 40, opacity: 0, duration: 0.9 }, 0.6)
+        .from(".hero-bar", { y: 50, opacity: 0, duration: 1.1 }, 0.7)
+        .from(".hero-bar .hcard", { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.95);
+
+    /* Foto hero bergerak lebih lambat dari halaman saat digulir */
+    gsap.to(".hero-photo", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+    /* Garis pembuka seksi */
+    gsap.utils.toArray(".sec-rule").forEach(r => reveal(r, { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, r, "top 92%"));
+
+    /* Tentang: foto terbuka seperti tirai, kalimat terisi tinta mengikuti gulir */
+    reveal(".about-photos figure", { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "power4.out", stagger: 0.18 }, ".about-photos");
+    reveal(".about-photos img", { scale: 1.25, duration: 1.8, ease: "power2.out", stagger: 0.18 }, ".about-photos");
+    const st = document.querySelector(".statement");
+    if (st) {
+      st.classList.add("is-scrub");
+      gsap.to(".statement .st-ink", { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: st, start: "top 80%", end: "bottom 40%", scrub: 0.6 } });
+    }
+
+    /* Kartu program: naik bergantian, grafik di dalamnya tumbuh */
+    gsap.set(".pcard", { y: 70, opacity: 0 });
+    ScrollTrigger.batch(".pcard", {
+      start: "top 90%", once: true,
+      onEnter: batch => {
+        gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease, stagger: 0.12 });
+        batch.forEach((card, i) => {
+          const ys = card.querySelectorAll(".grow-y"), xs = card.querySelectorAll(".grow-x");
+          if (ys.length) gsap.from(ys, { scaleY: 0, duration: 0.9, ease, stagger: 0.06, delay: 0.3 + i * 0.12 });
+          if (xs.length) gsap.from(xs, { scaleX: 0, duration: 0.9, ease, stagger: 0.05, delay: 0.3 + i * 0.12 });
+        });
+      }
+    });
+
+    /* Panel gelap: membesar masuk, batang jamaah tumbuh, kartu kajian meluncur */
+    reveal(".night", { scale: 0.92, opacity: 0, duration: 1.3, ease: "power4.out" }, ".night", "top 88%");
+    reveal(".subuh .fig, .subuh .caption", { y: 30, opacity: 0, duration: 0.9, ease, stagger: 0.1 }, ".night", "top 70%");
+    reveal(".subuh .col-bar", { scaleY: 0, duration: 1, ease, stagger: 0.07 }, ".night", "top 65%");
+    reveal(".night-copy h2, .night-copy .lead", { y: 40, opacity: 0, duration: 1, ease, stagger: 0.12 }, ".night", "top 60%");
+    reveal(".kaj-card", { x: 80, opacity: 0, duration: 1.2, ease: "power4.out" }, ".night", "top 70%");
+    reveal(".kaj-ctrl", { opacity: 0, y: 20, duration: 0.8, ease }, ".night", "top 60%");
+
+    /* Kas masjid: judul, kartu bergantian, garis saldo tergambar, meter tumbuh */
+    reveal("#infak .section-head > *", { y: 40, opacity: 0, duration: 1, ease, stagger: 0.1 }, "#infak .section-head");
+    reveal(".lcard", { y: 70, opacity: 0, duration: 1, ease, stagger: 0.14 }, ".ledger");
+    reveal(".line", { clipPath: "inset(0 100% 0 0)", duration: 1.6, ease: "power2.inOut" }, ".ledger", "top 75%");
+    reveal(".line-dot", { scale: 0, duration: 0.5, ease: "back.out(2)", delay: 1.4 }, ".ledger", "top 75%");
+    reveal(".lcard .grow-x", { scaleX: 0, duration: 1.1, ease, stagger: 0.08, delay: 0.4 }, ".ledger", "top 75%");
+
+    /* Kontak: kolase terbuka bergantian, teks menyusul */
+    reveal(".collage figure", { clipPath: "inset(0 0 100% 0)", duration: 1.3, ease: "power4.out", stagger: 0.15 }, ".collage");
+    reveal(".collage img", { scale: 1.2, duration: 1.8, ease: "power2.out", stagger: 0.15 }, ".collage");
+    reveal(".visit-copy > *", { y: 40, opacity: 0, duration: 1, ease, stagger: 0.1 }, ".visit-copy");
+
+    /* Footer */
+    reveal(".foot-top > *", { y: 40, opacity: 0, duration: 1, ease, stagger: 0.12 }, ".site-footer", "top 85%");
+    reveal(".sitemap-grid > div", { y: 30, opacity: 0, duration: 0.9, ease, stagger: 0.08 }, ".sitemap", "top 90%");
+  });
+
+  /* Hover kartu: lapisan masuk dari sisi kursor masuk, keluar ke sisi kursor keluar */
+  mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
+    const cleanups = [];
+    gsap.utils.toArray(".pcard, .lcard, .kaj-card, .contact").forEach(card => {
+      const fill = document.createElement("span");
+      fill.className = "hover-fill";
+      fill.setAttribute("aria-hidden", "true");
+      card.classList.add("has-hover");
+      card.prepend(fill);
+      gsap.set(fill, { xPercent: -101, yPercent: 0 });
+      const side = e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        return Math.abs(x) > Math.abs(y) ? { xPercent: x < 0 ? -101 : 101, yPercent: 0 } : { xPercent: 0, yPercent: y < 0 ? -101 : 101 };
+      };
+      const enter = e => {
+        gsap.killTweensOf(fill);
+        gsap.fromTo(fill, side(e), { xPercent: 0, yPercent: 0, duration: 0.55, ease });
+        gsap.to(card, { y: -6, duration: 0.5, ease, overwrite: "auto" });
+      };
+      const leave = e => {
+        gsap.killTweensOf(fill);
+        gsap.to(fill, { ...side(e), duration: 0.45, ease: "power2.in" });
+        gsap.to(card, { y: 0, duration: 0.6, ease, overwrite: "auto" });
+      };
+      card.addEventListener("pointerenter", enter);
+      card.addEventListener("pointerleave", leave);
+      cleanups.push(() => {
+        card.removeEventListener("pointerenter", enter);
+        card.removeEventListener("pointerleave", leave);
+        fill.remove();
+        card.classList.remove("has-hover");
+        gsap.set(card, { clearProps: "transform" });
+      });
+    });
+    return () => cleanups.forEach(f => f());
+  });
+
+  /* Gambar yang dimuat belakangan mengubah tinggi halaman: hitung ulang titik pemicu */
+  addEventListener("load", () => ScrollTrigger.refresh());
+});
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
